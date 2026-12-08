@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>SDNick484@users.noreply.github.com</email>
+		<name>Nick Andrade</name>
+	</maintainer>
+	<longdescription>
+		RockWheel is a Rockbox fork for the iPod Video (5th and 5.5th
+		generation) with an interface modelled on Apple's. This package
+		cross-compiles the firmware archive and installs it under
+		/usr/share/rockwheel/ipodvideo together with Rockbox's stock
+		bootloader, and a rockwheel-install command that puts both on a
+		connected iPod. Built with dev-util/rockbox-arm-toolchain, the
+		firmware binary of a release version is byte for byte upstream's.
+	</longdescription>
+	<use>
+		<flag name="games">Build and install the archive of extra Rockbox games</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">SDNick484/RockWheel</remote-id>
+		<bugs-to>https://github.com/ssarkisy/RockWheel/issues</bugs-to>
+		<doc>https://github.com/ssarkisy/RockWheel/blob/main/docs/advanced.md</doc>
+	</upstream>
+</pkgmetadata>

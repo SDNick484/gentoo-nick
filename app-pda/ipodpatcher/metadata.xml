@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>SDNick484@users.noreply.github.com</email>
+		<name>Nick Andrade</name>
+	</maintainer>
+	<longdescription>
+		ipodpatcher reads and writes the firmware partition of hard-drive and
+		flash iPods: it lists the firmware images, adds or removes a
+		third-party bootloader next to Apple's firmware, and backs the whole
+		partition up or restores it. This is the copy from the RockWheel
+		tree, which is Rockbox's ipodpatcher with fixes for Mac-formatted
+		iPods and 2048-byte sectors.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">ssarkisy/RockWheel</remote-id>
+		<bugs-to>https://github.com/ssarkisy/RockWheel/issues</bugs-to>
+	</upstream>
+</pkgmetadata>

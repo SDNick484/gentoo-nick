@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>SDNick484@users.noreply.github.com</email>
+		<name>Nick Andrade</name>
+	</maintainer>
+	<longdescription>
+		The bare-metal ARM compiler Rockbox and its forks are built and
+		tested with: GCC 9.5.0 and binutils 2.38 for arm-elf-eabi, with
+		Rockbox's multilib patch, configured as tools/rockboxdev.sh does.
+		It is installed under /usr/lib/rockbox-arm-toolchain and stays off
+		PATH, so it does not collide with a sys-devel/crossdev toolchain.
+	</longdescription>
+	<upstream>
+		<doc>https://www.rockbox.org/wiki/CrossCompiler</doc>
+	</upstream>
+</pkgmetadata>

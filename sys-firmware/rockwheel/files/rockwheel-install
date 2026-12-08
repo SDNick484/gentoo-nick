@@ -1,0 +1,8 @@
+#!/bin/sh
+# Installs the packaged RockWheel build on a connected iPod Video.
+# Options are install.sh's: --dry-run, --backup DIR, --no-backup, --games,
+# --no-games, --uninstall. A --from of your own replaces the packaged files.
+exec /usr/share/rockwheel/install.sh \
+	--from /usr/share/rockwheel/ipodvideo \
+	--patcher /usr/bin/ipodpatcher \
+	"$@"
