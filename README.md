@@ -25,6 +25,9 @@ echo 'sys-auth/howdy-models ~amd64' >> /etc/portage/package.accept_keywords/howd
 echo 'dev-python/elevate ~amd64' >> /etc/portage/package.accept_keywords/howdy
 echo 'app-misc/go-hass-agent ~amd64' >> /etc/portage/package.accept_keywords/go-hass-agent
 echo 'app-misc/melodious ~amd64' >> /etc/portage/package.accept_keywords/melodious
+echo 'sys-firmware/rockwheel ~amd64' >> /etc/portage/package.accept_keywords/rockwheel
+echo 'app-pda/ipodpatcher ~amd64' >> /etc/portage/package.accept_keywords/rockwheel
+echo 'dev-util/rockbox-arm-toolchain ~amd64' >> /etc/portage/package.accept_keywords/rockwheel
 ```
 
 The MCP servers and their dependencies (see [MCP servers](#mcp-servers) below)
@@ -64,6 +67,9 @@ lists what else to accept.
 | `dev-python/sse-starlette`, `aioharmony`, `androidtvremote2`, `aiomqtt`, `aiowebostv`, `adb-shell` | MCP server dependencies missing from `::gentoo`. |
 | `app-misc/go-hass-agent` | [Go Hass Agent](https://github.com/joshuar/go-hass-agent), the Home Assistant desktop agent, with an OpenRC user service instead of upstream's systemd unit. |
 | `app-misc/melodious` | [Melodious](https://github.com/schlambos/harmony-hub-control) 2.5.0, local setup and control of Logitech Harmony Hubs: the desktop app on a prebuilt Electron (`gui`), the hub installer (`melodious-install`) and the root tool (`melodious-hub-root`). Part of it is `all-rights-reserved`, so it needs that licence accepted and is `bindist`-restricted. Same files as `packaging/gentoo/` upstream. |
+| `sys-firmware/rockwheel` | [RockWheel](#rockwheel), a Rockbox fork for the iPod Video, built from source, with a `rockwheel-install` command. |
+| `app-pda/ipodpatcher` | RockWheel's copy of Rockbox's `ipodpatcher`, which reads and writes an iPod's firmware partition. |
+| `dev-util/rockbox-arm-toolchain` | GCC 9.5.0 and binutils 2.38 for `arm-elf-eabi`, as Rockbox's `tools/rockboxdev.sh` builds them. Installed under `/usr/lib/rockbox-arm-toolchain`, off `PATH`. |
 
 `sys-auth/howdy`, `sys-auth/howdy-models` and `dev-python/elevate` started from
 [kcning/gentoo-overlay](https://github.com/kcning/gentoo-overlay); the original
@@ -90,6 +96,42 @@ alone is not enough. `opencv-4.14.0` caps `media-video/ffmpeg` below 9 when
 ```
 echo 'media-libs/opencv python gstreamer -ffmpeg' >> /etc/portage/package.use/howdy
 ```
+
+## RockWheel
+
+[RockWheel](https://github.com/ssarkisy/RockWheel) is a Rockbox fork for the iPod
+Video (5th and 5.5th generation). `sys-firmware/rockwheel` cross-compiles it and
+installs the result under `/usr/share/rockwheel/ipodvideo/`: `rockbox.zip`, the
+linker map, the bootloader, and with `USE=games` the archive of extra games.
+
+| Version | What it builds |
+|---|---|
+| `2.2.1` | Upstream's release tag, with two patches (`install.sh` and a build fix). Its `rockbox.ipod` is byte for byte the release's. |
+| `2.2.1_p20261208` | Tag `v2.2.1-sdn1` of [SDNick484/RockWheel](https://github.com/SDNick484/RockWheel): upstream `main` with the fork's fixes merged. No patches. |
+| `9999` | The fork's `integration` branch. Needs `**`. |
+
+The bootloader is not built. It is Rockbox's own for the iPod Video, built by
+Rockbox in 2010, which RockWheel ships unchanged and its installer checks by
+SHA-256.
+
+The compiler is `dev-util/rockbox-arm-toolchain`, not a `crossdev` toolchain.
+`crossdev -t arm-none-eabi` (GCC 16) also builds the tree with `-fpermissive`,
+but the result is another binary that has not run on an iPod. The toolchain
+takes about ten minutes and 2.7 GiB of build space, and installs 500 MB.
+
+To install on a connected iPod Video, as your own user:
+
+```
+rockwheel-install --dry-run
+rockwheel-install --backup ~/ipod-backups
+```
+
+`rockwheel-install` runs upstream's `install.sh` on the packaged files with
+`/usr/bin/ipodpatcher`. It asks for root through `sudo` only to read and write
+the iPod's disk. `--backup` saves the firmware partition first;
+`ipodpatcher /dev/sdX --write-partition <file>` puts it back. `sys-fs/udisks`
+is optional. The iPod has to be FAT32 already: on Linux the installer neither
+converts nor formats.
 
 ## go-hass-agent
 
