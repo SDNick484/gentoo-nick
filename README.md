@@ -28,6 +28,7 @@ echo 'app-misc/melodious ~amd64' >> /etc/portage/package.accept_keywords/melodio
 echo 'sys-firmware/rockwheel ~amd64' >> /etc/portage/package.accept_keywords/rockwheel
 echo 'app-pda/ipodpatcher ~amd64' >> /etc/portage/package.accept_keywords/rockwheel
 echo 'dev-util/rockbox-arm-toolchain ~amd64' >> /etc/portage/package.accept_keywords/rockwheel
+echo 'media-sound/soranix-bin ~amd64' >> /etc/portage/package.accept_keywords/soranix-bin
 ```
 
 The MCP servers and their dependencies (see [MCP servers](#mcp-servers) below)
@@ -70,6 +71,7 @@ lists what else to accept.
 | `sys-firmware/rockwheel` | [RockWheel](#rockwheel), a Rockbox fork for the iPod Video, built from source, with a `rockwheel-install` command. |
 | `app-pda/ipodpatcher` | RockWheel's copy of Rockbox's `ipodpatcher`, which reads and writes an iPod's firmware partition. |
 | `dev-util/rockbox-arm-toolchain` | GCC 9.5.0 and binutils 2.38 for `arm-elf-eabi`, as Rockbox's `tools/rockboxdev.sh` builds them. Installed under `/usr/lib/rockbox-arm-toolchain`, off `PATH`. |
+| `media-sound/soranix-bin` | [Soranix](https://github.com/mixooo/Soranix), a music player for Spotify, YouTube Music and SoundCloud, on castLabs' prebuilt Electron (with Widevine). Its self-updater is patched out. Two bundled skins are `all-rights-reserved`, so it needs that licence accepted and is `bindist`-restricted. |
 
 `sys-auth/howdy`, `sys-auth/howdy-models` and `dev-python/elevate` started from
 [kcning/gentoo-overlay](https://github.com/kcning/gentoo-overlay); the original
