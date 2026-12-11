@@ -1,0 +1,44 @@
+Updates come from the package manager on Gentoo. Upstream's updater checks
+GitHub twice a day and after each start, and outside an AppImage installs the
+new .deb with "pkexec apt-get install". Take away both ways into it (the
+timers and the page's messages) and say so in the Settings menu.
+
+--- a/main.js
++++ b/main.js
+@@ -2679,8 +2679,7 @@
+   const UPD = { latest: null, busy: false };
+   const say = m => { if (win && !win.isDestroyed()) win.webContents.send('update', m); };
+   ipcMain.handle('app-version', () => app.getVersion());
+-  ipcMain.on('update-check', () => checkForUpdate(true));
+-  ipcMain.on('update-install', () => installUpdate());
++  // Gentoo: the package manager installs updates, so nothing here checks for or installs them
+   // a restarted player page (a switch to YouTube Music / SoundCloud) asks how far the download is
+   ipcMain.handle('update-progress', () => UPD.dl || null);
+   async function checkForUpdate(manual = false, launch = false) {
+@@ -2744,15 +2743,6 @@
+       say({ state: 'error', message: e.message });
+     }
+   }
+-  if (app.isPackaged) {
+-    // 8 s after Soranix starts: asked every launch (even after "Later"), once the page is there
+-    setTimeout(() => {
+-      if (!win || win.isDestroyed()) return;
+-      if (win.webContents.isLoading()) win.webContents.once('did-finish-load', () => setTimeout(() => checkForUpdate(false, true), 1500));
+-      else checkForUpdate(false, true);
+-    }, 8000);
+-    setInterval(() => checkForUpdate(false), 12 * 3600000);
+-  }
+ 
+   // The page reports where the player is (main + EQ + playlist). Keep the main window under
+   // it and refresh the picture Alt-Tab shows. While a window is being dragged the picture is
+--- a/app.js
++++ b/app.js
+@@ -2350,7 +2350,7 @@
+     { label: 'Clear saved playlists and songs (cache)', fn: clearCache },
+     '-',
+     { label: "What's new in this version", disabled: !APP_VERSION, fn: () => showWhatsNew(true) },
+-    { label: 'Check for updates' + (APP_VERSION ? ` (you have ${APP_VERSION})` : ''), disabled: !window.desktop?.checkUpdate, fn: () => { showMsg('CHECKING FOR UPDATES...', 1500); window.desktop.checkUpdate(); } },
++    { label: 'Updates come from the package manager' + (APP_VERSION ? ` (you have ${APP_VERSION})` : ''), disabled: true },
+   ];
+ }
+ 

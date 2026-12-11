@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+Name=Soranix
+Comment=Classic-style desktop player for Spotify, YouTube Music and SoundCloud
+Exec=soranix --ozone-platform=x11
+Icon=soranix
+Terminal=false
+StartupWMClass=soranix
+Categories=AudioVideo;Audio;Player;
+Keywords=music;spotify;youtube;soundcloud;
+Actions=PlayPause;Next;Previous;
+
+[Desktop Action PlayPause]
+Name=Play / Pause
+Exec=soranix --ozone-platform=x11 --cmd=toggle
+
+[Desktop Action Next]
+Name=Next
+Exec=soranix --ozone-platform=x11 --cmd=next
+
+[Desktop Action Previous]
+Name=Previous
+Exec=soranix --ozone-platform=x11 --cmd=prev
