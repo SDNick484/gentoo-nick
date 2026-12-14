@@ -1,0 +1,29 @@
+name: pkgcheck
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  pkgcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+
+      # pkgcore/pkgcheck-action publishes no release tags, only the moving
+      # `v1` branch (which its README tells users to track).  Pinned to the
+      # commit `v1` pointed at when this was written; bump it deliberately.
+      #
+      # The action runs `pmaint sync --import-masters .`, which reads
+      # metadata/layout.conf (`masters = gentoo`) and fetches ::gentoo itself,
+      # then `pkgcheck ci --exit GentooCI`: only the error-level results that
+      # Gentoo CI treats as failures fail the job.  Warnings are still printed
+      # and annotated on the pull request.
+      - name: Run pkgcheck
+        uses: pkgcore/pkgcheck-action@e8ab0a10709ca59a3c35f5d9669bd9f6890295e1 # v1
