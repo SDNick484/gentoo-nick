@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>SDNick484@users.noreply.github.com</email>
+		<name>Nick Andrade</name>
+	</maintainer>
+	<longdescription>
+		The host-side install tools of Harmony-NG, a Linux 6.18 based
+		replacement system for Logitech Harmony Hubs: root a stock hub over USB,
+		back it up, install Harmony-NG and the new kernel, roll back, and restore
+		stock. Installs upstream's release bundle, which carries the prebuilt MIPS
+		payload for the hub.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">iranl/harmony-ng</remote-id>
+		<bugs-to>https://github.com/iranl/harmony-ng/issues</bugs-to>
+	</upstream>
+</pkgmetadata>
