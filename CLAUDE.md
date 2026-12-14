@@ -37,8 +37,9 @@ ebuild <file> manifest     # alternative, for one ebuild
 ## Conventions
 
 - EAPI 8.
-- Header: `# Copyright <year> Gentoo Authors` and the GPL-2 line, as in the
-  existing ebuilds.
+- Header: `# Copyright <year> Nick Andrade` and the GPL-2 line, as in the
+  existing ebuilds. Packages taken from another overlay keep their original
+  `Gentoo Authors` line (`sys-auth/howdy`, `howdy-models`, `dev-python/elevate`).
 - `KEYWORDS="~amd64"`; live (`9999`) ebuilds have no keywords.
 - One `metadata.xml` per package.
 - MCP servers: `inherit mcp-server`, set `MCP_SERVER_USER` before inheriting,
