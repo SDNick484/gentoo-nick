@@ -1,0 +1,96 @@
+--- a/tools/backup_hub.py
++++ b/tools/backup_hub.py
+@@ -155,10 +155,36 @@
+     return sorted((p for p in copies if p.is_file()), key=lambda p: p.stat().st_mtime, reverse=True)
+ 
+ 
++BACKUP_DIR_ENV = "HNG_BACKUP_DIR"
++# A file with this name next to VERSION marks a copy installed by a package manager: its
++# folder is read-only for the user, so backups go to the user's state directory instead.
++PACKAGED_MARKER = "PACKAGED"
++
++
++def backup_dir_override(root: pathlib.Path) -> pathlib.Path | None:
++    """Where backups go when not in backups/ beside the scripts, or None to keep that.
++
++    $HNG_BACKUP_DIR wins. Otherwise a packaged copy (see PACKAGED_MARKER) uses
++    ${XDG_STATE_HOME:-~/.local/state}/harmony-ng/backups. A checkout or an extracted
++    release bundle gets None, so its behaviour is unchanged.
++    """
++    env = os.environ.get(BACKUP_DIR_ENV)
++    if env:
++        return pathlib.Path(env).expanduser()
++    if (root / PACKAGED_MARKER).is_file():
++        state = os.environ.get("XDG_STATE_HOME", "")
++        base = pathlib.Path(state) if os.path.isabs(state) else pathlib.Path.home() / ".local" / "state"
++        return base / "harmony-ng" / "backups"
++    return None
++
++
+ def default_backup_dir(repo_root: pathlib.Path | None = None) -> pathlib.Path:
+     """backups/ of the checkout, or of the release bundle this tool is part of."""
+     script_dir = pathlib.Path(__file__).resolve().parent
+     root = repo_root or script_dir.parent
++    override = backup_dir_override(root)
++    if override is not None:
++        return override
+     if (root / "payload").is_dir():
+         return root / "backups"
+     if (script_dir / "bin").is_dir():
+--- a/tools/install_kernel6.py
++++ b/tools/install_kernel6.py
+@@ -52,6 +52,7 @@
+ if str(HERE) not in sys.path:
+     sys.path.append(str(HERE))
+ import ssh_hostkeys  # noqa: E402
++import backup_hub  # noqa: E402
+ 
+ RESCUE_SCRIPTS = ("rc.sh", "udhcpc.sh", "modprobe.sh", "usb_gadget.sh")
+ # stock firmware the 6.18 system loads from /kernel6/firmware (data partition): the CSR8811
+@@ -720,7 +721,7 @@
+     scripts = repo / "build" / "kernel6" if (repo / "build" / "kernel6").is_dir() else files
+     stock_root = a.stock_root or repo / "background" / "hub_firmware_extracted" / "squashfs-root"
+     inst = Installer(Hub(a.host, find_key(a.key)), files, scripts, stock_root if stock_root.is_dir() else None,
+-                     repo / "backups", force=a.force)
++                     backup_hub.backup_dir_override(repo) or repo / "backups", force=a.force)
+     inst.check_files()
+ 
+     h = inst.hub
+--- a/tools/restore_stock.py
++++ b/tools/restore_stock.py
+@@ -37,7 +37,6 @@
+ 
+ SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
+ REPO_DIR = SCRIPT_DIR.parent
+-BACKUP_DIR = REPO_DIR / "backups"
+ 
+ if str(REPO_DIR) not in sys.path:
+     sys.path.insert(0, str(REPO_DIR))
+@@ -61,6 +60,8 @@
+ import ssh_hostkeys  # noqa: E402
+ import backup_hub  # noqa: E402
+ 
++BACKUP_DIR = backup_hub.backup_dir_override(REPO_DIR) or REPO_DIR / "backups"
++
+ 
+ def get_ssh_opts(priv_key_path: pathlib.Path | None, host: str) -> list[str]:
+     opts = [
+--- a/tools/root_hub_usb.py
++++ b/tools/root_hub_usb.py
+@@ -45,6 +45,7 @@
+ if str(SCRIPT_DIR) not in sys.path:
+     sys.path.append(str(SCRIPT_DIR))
+ import ssh_hostkeys  # noqa: E402
++import backup_hub  # noqa: E402
+ 
+ 
+ BOOTSTRAP_SCRIPT_TEMPLATE = b"""#!/bin/sh
+@@ -338,7 +339,7 @@
+ def backup_stock_partitions(hub_ip: str, priv_key_path: pathlib.Path) -> pathlib.Path | None:
+     """Auto backup entire /cache and /data partitions over SSH to local backups/ directory."""
+     print("\n[*] Starting automated stock backup of entire /cache and /data partitions...")
+-    backup_dir = REPO_DIR / "backups"
++    backup_dir = backup_hub.backup_dir_override(REPO_DIR) or REPO_DIR / "backups"
+     backup_dir.mkdir(parents=True, exist_ok=True)
+ 
+     timestamp = time.strftime("%Y%m%d_%H%M%S")
