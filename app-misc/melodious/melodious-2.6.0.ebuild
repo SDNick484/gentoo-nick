@@ -25,8 +25,9 @@ S="${WORKDIR}/${MY_PN}-${PV}"
 # tools/hub-root is all rights reserved; section 2: Melodious's own code is MIT.
 LICENSE="all-rights-reserved MIT"
 # Hub payload: BusyBox and the USB Ethernet kernel modules (GPL-2), Dropbear
-# and BearSSL (MIT), Material Icons (Apache-2.0).
-LICENSE+=" Apache-2.0 GPL-2"
+# and BearSSL (MIT), Material Icons (Apache-2.0), on-screen button icons
+# (CC0-1.0).
+LICENSE+=" Apache-2.0 CC0-1.0 GPL-2"
 # Prebuilt Electron (Chromium, Node.js, FFmpeg and their bundled libraries).
 LICENSE+=" gui? ( BSD BSD-2 ISC LGPL-2.1+ MPL-2.0 openssl unicode )"
 SLOT="0"
