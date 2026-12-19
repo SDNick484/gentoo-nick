@@ -32,11 +32,24 @@ LICENSE+=" Apache-2.0 CC0-1.0 GPL-2"
 LICENSE+=" gui? ( BSD BSD-2 ISC LGPL-2.1+ MPL-2.0 openssl unicode )"
 SLOT="0"
 KEYWORDS="-* ~amd64"
-IUSE="+gui +usb"
-REQUIRED_USE="${PYTHON_REQUIRED_USE}"
+IUSE="+gui test +usb web-gateway"
+# The web gateway refuses to start on any Python but 3.15.
+REQUIRED_USE="
+	${PYTHON_REQUIRED_USE}
+	web-gateway? ( python_single_target_python3_15 )
+"
 # bindist, mirror: the all-rights-reserved code may not be redistributed.
 # strip: the payload is MIPS binaries for the hub; Electron is prebuilt.
-RESTRICT="bindist mirror strip"
+RESTRICT="bindist mirror strip !test? ( test )"
+
+# Upstream pins these exactly (web-gateway/requirements.in); its tests also
+# pass on the newer versions in ::gentoo.
+GATEWAY_DEPEND="
+	>=dev-python/fastapi-0.162.5[\${PYTHON_USEDEP}]
+	>=dev-python/httpx-0.29.0[\${PYTHON_USEDEP}]
+	>=dev-python/uvicorn-0.54.0[\${PYTHON_USEDEP}]
+	>=dev-python/websockets-16.1.1[\${PYTHON_USEDEP}]
+"
 
 RDEPEND="
 	${PYTHON_DEPS}
@@ -68,10 +81,23 @@ RDEPEND="
 	usb? (
 		$(python_gen_cond_dep 'dev-python/hidapi[${PYTHON_USEDEP}]')
 	)
+	web-gateway? (
+		acct-group/melodious
+		acct-user/melodious
+		$(python_gen_cond_dep "${GATEWAY_DEPEND}")
+	)
 "
 BDEPEND="
 	${PYTHON_DEPS}
 	gui? ( app-arch/unzip )
+	test? (
+		web-gateway? (
+			$(python_gen_cond_dep "
+				${GATEWAY_DEPEND}
+				dev-python/pytest[\${PYTHON_USEDEP}]
+			")
+		)
+	)
 "
 
 QA_PREBUILT="opt/${PN}/*"
@@ -86,6 +112,13 @@ src_unpack() {
 }
 
 src_compile() {
+	if use web-gateway; then
+		# As upstream's Dockerfile: write the browser UI the gateway serves,
+		# with a SHA256SUMS that the gateway checks when it starts.
+		PYTHONPATH=web-gateway "${EPYTHON}" -m melodious_gateway.webui \
+			stage "${WORKDIR}"/gateway-ui || die "staging the gateway UI failed"
+	fi
+
 	use gui || return
 
 	# The desktop app serves the web shell from desktop/build/shell. Upstream
@@ -111,6 +144,16 @@ src_compile() {
 		        sys.exit("%s: expected %d bytes and a NUL, found %d" % (array, size, len(data)))
 		    (out / name).write_bytes(data[:-1])
 	EOF
+}
+
+src_test() {
+	# Only the web gateway has tests that run without a hub; they use a
+	# fake hub on 127.0.0.1.
+	use web-gateway || return
+
+	local EPYTEST_PLUGINS=()
+	cd web-gateway || die
+	epytest
 }
 
 src_install() {
@@ -150,6 +193,27 @@ src_install() {
 
 	dodoc README.md docs/{INSTALL,SETUP_GUIDE,FRESH_HUB_ACTIVATION,RELEASE_NOTES_2_6_0}.md
 
+	if use web-gateway; then
+		insinto ${dest}/web-gateway
+		doins -r web-gateway/melodious_gateway
+		doins web-gateway/{LICENSE,PROVENANCE.md}
+		insinto ${dest}/web-gateway/ui-staged
+		doins -r "${WORKDIR}"/gateway-ui/.
+		python_optimize "${ED}${dest}"/web-gateway/melodious_gateway
+
+		newbin - melodious-web-gateway <<-EOF
+			#!/bin/sh
+			export PYTHONPATH="${EPREFIX}${dest}/web-gateway\${PYTHONPATH:+:\${PYTHONPATH}}"
+			export WEB_UI_DIR="\${WEB_UI_DIR:-${EPREFIX}${dest}/web-gateway/ui-staged}"
+			exec "${PYTHON}" -m melodious_gateway "\$@"
+		EOF
+		newinitd "${FILESDIR}"/melodious-web-gateway.initd melodious-web-gateway
+		newconfd "${FILESDIR}"/melodious-web-gateway.confd melodious-web-gateway
+
+		newdoc web-gateway/README.md web-gateway-README.md
+		newdoc web-gateway/ARCHITECTURE.md web-gateway-ARCHITECTURE.md
+	fi
+
 	use gui || return
 
 	insinto ${dest}/desktop
@@ -172,6 +236,14 @@ src_install() {
 
 	newicon -s 1024 desktop/resources/icon.png melodious.png
 	make_desktop_entry melodious Melodious melodious "AudioVideo;Utility"
+}
+
+pkg_preinst() {
+	xdg_pkg_preinst
+
+	if use web-gateway && [[ ! -e ${EROOT}/etc/init.d/melodious-web-gateway ]]; then
+		GATEWAY_IS_NEW=1
+	fi
 }
 
 pkg_postinst() {
@@ -201,6 +273,13 @@ pkg_postinst() {
 		elog "  --dropbearmulti ${EPREFIX}/opt/${PN}/tools/hub-root/dropbearmulti"
 		break
 	done
+
+	if [[ -n ${GATEWAY_IS_NEW} ]]; then
+		elog "To run the web gateway, set HUB_HOST in"
+		elog "/etc/conf.d/melodious-web-gateway and start the melodious-web-gateway"
+		elog "service. It listens on 127.0.0.1:8090 and has no login: keep it on a"
+		elog "trusted network or put authentication in front of it at a reverse proxy."
+	fi
 }
 
 pkg_postrm() {
