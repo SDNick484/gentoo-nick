@@ -110,7 +110,6 @@ src_compile() {
 		        sys.exit("%s: expected %d bytes and a NUL, found %d" % (array, size, len(data)))
 		    (out / name).write_bytes(data[:-1])
 	EOF
-	cp payload/web/activity-ui.{js,css} desktop/build/shell/ || die
 }
 
 src_install() {
@@ -119,7 +118,7 @@ src_install() {
 	# The tools find their files relative to themselves, and the desktop app
 	# finds the tools relative to itself, so keep the repository's layout.
 	insinto ${dest}
-	doins install_webui.py UPSTREAM_REVISION LICENSE
+	doins install_webui.py dropbear_source.py UPSTREAM_REVISION LICENSE
 	# Licences of the payload's third-party parts and, for the GPL-2 ones,
 	# the pointers to their corresponding source (as upstream's Docker image).
 	doins -r third_party
@@ -148,7 +147,7 @@ src_install() {
 		SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c129", TAG+="uaccess"
 	EOF
 
-	dodoc README.md docs/{INSTALL,SETUP_GUIDE,FRESH_HUB_ACTIVATION,RELEASE_NOTES_2_5}.md
+	dodoc README.md docs/{INSTALL,SETUP_GUIDE,FRESH_HUB_ACTIVATION,RELEASE_NOTES_2_6_0}.md
 
 	use gui || return
 
@@ -189,8 +188,18 @@ pkg_postinst() {
 		elog "key in your ~/.ssh. For USB setup, reconnect the hub after this install"
 		elog "so the new udev rule gives your login session access to it."
 		elog
-		elog "Upstream marks the Linux desktop app and Setup Wizard as not fully tested."
 	fi
+
+	# Until 2.6.0 the installer used the Dropbear in its own payload.
+	local v
+	for v in ${REPLACING_VERSIONS:-0}; do
+		ver_test ${v} -lt 2.6.0 || continue
+		elog "When a hub needs it, melodious-install now downloads the hub's SSH server"
+		elog "(Dropbear) from the upstream release, checked against a pinned SHA-256. To"
+		elog "install without internet access, give it the copy this package installs:"
+		elog "  --dropbearmulti ${EPREFIX}/opt/${PN}/tools/hub-root/dropbearmulti"
+		break
+	done
 }
 
 pkg_postrm() {
