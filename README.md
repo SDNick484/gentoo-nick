@@ -30,6 +30,7 @@ echo 'sys-firmware/rockwheel ~amd64' >> /etc/portage/package.accept_keywords/roc
 echo 'app-pda/ipodpatcher ~amd64' >> /etc/portage/package.accept_keywords/rockwheel
 echo 'dev-util/rockbox-arm-toolchain ~amd64' >> /etc/portage/package.accept_keywords/rockwheel
 echo 'media-sound/soranix-bin ~amd64' >> /etc/portage/package.accept_keywords/soranix-bin
+echo 'dev-util/claude-desktop-bin ~amd64' >> /etc/portage/package.accept_keywords/claude-desktop-bin
 ```
 
 The MCP servers and their dependencies (see [MCP servers](#mcp-servers) below)
@@ -74,6 +75,7 @@ lists what else to accept.
 | `app-pda/ipodpatcher` | RockWheel's copy of Rockbox's `ipodpatcher`, which reads and writes an iPod's firmware partition. |
 | `dev-util/rockbox-arm-toolchain` | GCC 9.5.0 and binutils 2.38 for `arm-elf-eabi`, as Rockbox's `tools/rockboxdev.sh` builds them. Installed under `/usr/lib/rockbox-arm-toolchain`, off `PATH`. |
 | `media-sound/soranix-bin` | [Soranix](https://github.com/mixooo/Soranix), a music player for Spotify, YouTube Music and SoundCloud, on castLabs' prebuilt Electron (with Widevine). Its self-updater is patched out. Two bundled skins are `all-rights-reserved`, so it needs that licence accepted and is `bindist`-restricted. |
+| `dev-util/claude-desktop-bin` | Anthropic's [Claude desktop app](https://code.claude.com/docs/en/desktop-linux) (chat, Cowork and Claude Code), repackaged from the `.deb` that Anthropic publishes for Ubuntu and Debian, into `/opt/claude-desktop`. Anthropic does not support it on Gentoo, and it does not update itself: a new version is a new ebuild. Proprietary, so it needs the `all-rights-reserved` licence accepted and is `mirror`- and `bindist`-restricted. `USE=cowork` adds QEMU, virtiofsd and the UEFI firmware for Cowork's virtual machine, which also needs `CONFIG_VHOST_VSOCK` and your user in the `kvm` group; that part is untested. |
 
 `sys-auth/howdy`, `sys-auth/howdy-models` and `dev-python/elevate` started from
 [kcning/gentoo-overlay](https://github.com/kcning/gentoo-overlay); the original

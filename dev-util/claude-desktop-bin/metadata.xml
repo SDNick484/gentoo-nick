@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>SDNick484@users.noreply.github.com</email>
+		<name>Nick Andrade</name>
+	</maintainer>
+	<upstream>
+		<doc>https://code.claude.com/docs/en/desktop-linux</doc>
+	</upstream>
+	<use>
+		<flag name="cowork">Pull in QEMU, virtiofsd and the UEFI firmware that Cowork needs for its virtual machine, and link the firmware where the app looks for it.</flag>
+	</use>
+</pkgmetadata>
