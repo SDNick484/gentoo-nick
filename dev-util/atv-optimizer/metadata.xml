@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>SDNick484@users.noreply.github.com</email>
+		<name>Nick Andrade</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">bryanroscoe/shield_optimizer</remote-id>
+	</upstream>
+	<use>
+		<flag name="telemetry">Build in the endpoint for upstream's anonymous device and error reports, which can still be turned off in the app. When disabled the binary has no endpoint and sends no reports.</flag>
+	</use>
+</pkgmetadata>
