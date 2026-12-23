@@ -16,6 +16,11 @@ RDEPEND="
 "
 mcp-server_add_deps
 
-# test_config.py imports the sofabaton-x library (to check our copy of its
-# button codes), which is not packaged.
-EPYTEST_IGNORE=( tests/test_config.py )
+# test_config.py imports the sofabaton-x library, to check our copy of its
+# button codes.
+BDEPEND+="
+	test? (
+		>=dev-python/sofabaton-x-0.2.3[${PYTHON_USEDEP}]
+		<dev-python/sofabaton-x-0.3[${PYTHON_USEDEP}]
+	)
+"
