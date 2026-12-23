@@ -1,0 +1,40 @@
+#!/sbin/openrc-run
+# Copyright 2026 Nick Andrade
+# Distributed under the terms of the GNU General Public License v2
+
+description="Sofabaton X Server: hub management, web remote and local API for Sofabaton hubs"
+
+supervisor=supervise-daemon
+command="/usr/bin/sofabaton-x-server"
+command_args="--data-dir ${SOFABATON_DATA_DIR:-/var/lib/sofabaton-x-server} ${SOFABATON_ARGS}"
+command_user="${command_user:-sofabaton:sofabaton}"
+respawn_delay="${respawn_delay:-5}"
+respawn_max="${respawn_max:-0}"
+# The server logs to stderr.
+error_logger="${error_logger:-logger -t ${RC_SVCNAME} -p daemon.info}"
+output_logger="${output_logger:-logger -t ${RC_SVCNAME} -p daemon.info}"
+
+# The server reads its settings from the environment. Variables that are
+# not set in /etc/conf.d/sofabaton-x-server stay out of it.
+export SOFABATON_BIND SOFABATON_PORT SOFABATON_HUBS SOFABATON_ADVERTISE_URL \
+	SOFABATON_ROOT_PATH SOFABATON_TRUSTED_PROXIES SOFABATON_ALLOWED_ORIGINS \
+	SOFABATON_TLS_CERT SOFABATON_TLS_KEY SOFABATON_CALLBACK_HOST \
+	SOFABATON_CALLBACK_PORT SOFABATON_HUB_LISTEN_PORT \
+	SOFABATON_APP_DISCOVERY_PORT SOFABATON_APPLY_KEEP SOFABATON_UPDATE_CHECK \
+	SOFABATON_LOG_LEVEL SOFABATON_MQTT_HOST SOFABATON_MQTT_PORT \
+	SOFABATON_MQTT_USERNAME SOFABATON_MQTT_PASSWORD_FILE SOFABATON_MQTT_TLS \
+	SOFABATON_MQTT_TLS_CA SOFABATON_MQTT_TLS_INSECURE SOFABATON_MQTT_CLIENT_ID
+# Upgrades come from the package manager, so the panel should not offer a
+# pip command.
+export SOFABATON_INSTALL=unknown
+export PYTHONUNBUFFERED=1
+
+depend() {
+	need net
+	use dns logger
+}
+
+start_pre() {
+	checkpath --directory --owner "${command_user}" --mode 0700 \
+		"${SOFABATON_DATA_DIR:-/var/lib/sofabaton-x-server}"
+}

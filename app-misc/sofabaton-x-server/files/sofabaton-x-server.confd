@@ -1,0 +1,53 @@
+# Settings for Sofabaton X Server. Each is the environment variable of the
+# same name; the full list, with server.json in the data directory as the
+# other place to set them, is in docs/running-server.md upstream:
+# https://github.com/m3tac0de/home-assistant-sofabaton-x1s/blob/main/sofabaton-x-server/docs/running-server.md#settings
+# A setting made here pins it: the control panel shows it read-only.
+
+# Where the server keeps hubs.json, server.json, auth.json and mqtt.json.
+#SOFABATON_DATA_DIR="/var/lib/sofabaton-x-server"
+
+# Where the API and control panel listen. Use 127.0.0.1 when a reverse
+# proxy on this host fronts the server.
+#SOFABATON_BIND="0.0.0.0"
+#SOFABATON_PORT="8480"
+
+# Hubs to register on first start only (when hubs.json does not exist).
+#SOFABATON_HUBS="192.0.2.50,192.0.2.51"
+
+# Behind a reverse proxy: the public URL, and the proxy's address so its
+# X-Forwarded-* headers are honoured.
+#SOFABATON_ADVERTISE_URL="https://sofabaton.example.com"
+#SOFABATON_TRUSTED_PROXIES="127.0.0.1"
+
+# Other browser origins whose pages may call the API (a dashboard).
+#SOFABATON_ALLOWED_ORIGINS="http://dashboard.example.com:8123"
+
+# TLS without a proxy: a PEM chain and key the sofabaton user can read.
+#SOFABATON_TLS_CERT="/etc/ssl/sofabaton/fullchain.pem"
+#SOFABATON_TLS_KEY="/etc/ssl/sofabaton/privkey.pem"
+
+# Host-side ports. Home Assistant's Sofabaton integration also uses 8200
+# and 8102, so change these when both run on one host.
+#SOFABATON_HUB_LISTEN_PORT="8200"
+#SOFABATON_APP_DISCOVERY_PORT="8102"
+#SOFABATON_CALLBACK_PORT="8060"
+
+# Check PyPI once a day for a newer release (off by default).
+#SOFABATON_UPDATE_CHECK="false"
+
+#SOFABATON_LOG_LEVEL="info"
+
+# X2 only: the MQTT broker the hub publishes button presses to. Setting
+# these makes the panel's broker settings read-only. Keep the password in
+# a file only root and the sofabaton group can read, not in this file.
+#SOFABATON_MQTT_HOST="192.0.2.20"
+#SOFABATON_MQTT_USERNAME="sofabaton"
+#SOFABATON_MQTT_PASSWORD_FILE="/etc/sofabaton-x-server/mqtt-password"
+#SOFABATON_MQTT_TLS="false"
+
+# Extra command-line flags.
+#SOFABATON_ARGS=""
+
+# Where the server's log lines go (the default is syslog):
+#error_logger="logger -t sofabaton-x-server -p daemon.info"
