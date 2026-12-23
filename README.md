@@ -48,7 +48,7 @@ echo 'dev-util/atv-optimizer ATV-Optimizer' >> /etc/portage/package.license/atv-
 The MCP servers and their dependencies (see [MCP servers](#mcp-servers) below)
 are `~amd64` too; the dependencies keyworded here are `dev-python/mcp`,
 `mcp-types`, `sse-starlette`, `aioharmony`, `androidtvremote2`, `aiomqtt`,
-`aiowebostv` and `adb-shell`, plus the `acct-user`/`acct-group` pairs:
+`aiowebostv`, `adb-shell` and `asusrouter`, plus the `acct-user`/`acct-group` pairs:
 
 ```
 cat >> /etc/portage/package.accept_keywords/mcp <<'EOF'
@@ -61,6 +61,7 @@ dev-python/androidtvremote2 ~amd64
 dev-python/aiomqtt ~amd64
 dev-python/aiowebostv ~amd64
 dev-python/adb-shell ~amd64
+dev-python/asusrouter ~amd64
 EOF
 ```
 
@@ -77,9 +78,9 @@ lists what else to accept.
 | `sys-auth/howdy` | 3.0.0, pinned to an upstream commit. Needs the two packages below. The global `gtk` flag adds the `howdy-gtk` GUI. |
 | `sys-auth/howdy-models` | The three dlib face models howdy loads. |
 | `dev-python/elevate` | `howdy-gtk` dependency. |
-| `app-misc/mcp-server-*` | Nine [MCP servers](#mcp-servers): onkyo, shieldtv, harmony, sofabaton, webos, batocera, pixelcade, misterfpga, steam-backlog. |
+| `app-misc/mcp-server-*` | Ten [MCP servers](#mcp-servers): onkyo, shieldtv, harmony, sofabaton, webos, batocera, pixelcade, misterfpga, steam-backlog, asusrouter. |
 | `dev-python/mcp`, `dev-python/mcp-types` | The MCP Python SDK 2.x (GURU has only 1.x). |
-| `dev-python/sse-starlette`, `aioharmony`, `androidtvremote2`, `aiomqtt`, `aiowebostv`, `adb-shell` | MCP server dependencies missing from `::gentoo`. |
+| `dev-python/sse-starlette`, `aioharmony`, `androidtvremote2`, `aiomqtt`, `aiowebostv`, `adb-shell`, `asusrouter` | MCP server dependencies missing from `::gentoo`. |
 | `app-misc/go-hass-agent` | [Go Hass Agent](https://github.com/joshuar/go-hass-agent), the Home Assistant desktop agent, with an OpenRC user service instead of upstream's systemd unit. |
 | `app-misc/melodious` | [Melodious](https://github.com/schlambos/harmony-hub-control) 2.6.0, local setup and control of Logitech Harmony Hubs: the desktop app on a prebuilt Electron (`gui`), the hub installer (`melodious-install`), the root tool (`melodious-hub-root`) and, with `web-gateway`, the optional browser remote as an OpenRC service (`melodious-web-gateway`; it needs `python_single_target_python3_15`). Part of it is `all-rights-reserved`, so it needs that licence accepted and is `bindist`-restricted. Same files as `packaging/gentoo/` upstream. |
 | `app-misc/harmony-ng-tools` | The host-side tools of [Harmony-NG](https://github.com/iranl/harmony-ng) 4.0.0, a replacement system for Logitech Harmony Hubs: root a stock hub over USB, install Harmony-NG, roll back and restore stock, as `harmony-ng-<tool>` commands. Backups go to `${XDG_STATE_HOME:-~/.local/state}/harmony-ng/backups` (or `$HNG_BACKUP_DIR`), not under `/usr/share`. Installs upstream's release bundle, which includes BTstack (free for non-commercial use only), so it needs the `free-noncomm` and `linux-fw-redistributable` licences accepted and is `bindist`-restricted. |
@@ -192,6 +193,7 @@ live only and needs `**`. The common code is in `eclass/mcp-server.eclass`.
 | `app-misc/mcp-server-pixelcade` | `mcp-pixelcade` | `mcp-server-pixelcade` |
 | `app-misc/mcp-server-misterfpga` | `mcp-mister` | `mcp-server-misterfpga`, `mcp-server-misterfpga-track` |
 | `app-misc/mcp-server-steam-backlog` | `mcp-steam-backlog` | `mcp-server-steam-backlog` |
+| `app-misc/mcp-server-asusrouter` | `mcp-asusrouter` | `mcp-server-asusrouter` |
 
 For an MCP client on the same machine (Claude Code, Claude Desktop), nothing
 else is needed: point the client at `mcp-server-<name> serve` (stdio).
