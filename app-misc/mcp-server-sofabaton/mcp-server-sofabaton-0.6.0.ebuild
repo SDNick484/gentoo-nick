@@ -13,6 +13,7 @@ RDEPEND="
 	>=dev-python/aiomqtt-2.3[${PYTHON_USEDEP}]
 	<dev-python/aiomqtt-3[${PYTHON_USEDEP}]
 	>=dev-python/httpx-0.27[${PYTHON_USEDEP}]
+	>=dev-python/pyjwt-2.15[${PYTHON_USEDEP}]
 "
 mcp-server_add_deps
 
@@ -20,7 +21,7 @@ mcp-server_add_deps
 # button codes.
 BDEPEND+="
 	test? (
-		>=dev-python/sofabaton-x-0.2.3[${PYTHON_USEDEP}]
+		>=dev-python/sofabaton-x-0.2.9[${PYTHON_USEDEP}]
 		<dev-python/sofabaton-x-0.3[${PYTHON_USEDEP}]
 	)
 "
