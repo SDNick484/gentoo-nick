@@ -78,7 +78,7 @@ lists what else to accept.
 | `sys-auth/howdy` | 3.0.0, pinned to an upstream commit. Needs the two packages below. The global `gtk` flag adds the `howdy-gtk` GUI. |
 | `sys-auth/howdy-models` | The three dlib face models howdy loads. |
 | `dev-python/elevate` | `howdy-gtk` dependency. |
-| `app-misc/mcp-server-*` | Ten [MCP servers](#mcp-servers): onkyo, shieldtv, harmony, sofabaton, webos, batocera, pixelcade, misterfpga, steam-backlog, asusrouter. |
+| `app-misc/mcp-server-*` | Eleven [MCP servers](#mcp-servers): onkyo, shieldtv, harmony, sofabaton, webos, batocera, pixelcade, misterfpga, omv, steam-backlog, asusrouter. |
 | `dev-python/mcp`, `dev-python/mcp-types` | The MCP Python SDK 2.x (GURU has only 1.x). |
 | `dev-python/sse-starlette`, `aioharmony`, `androidtvremote2`, `aiomqtt`, `aiowebostv`, `adb-shell`, `asusrouter` | MCP server dependencies missing from `::gentoo`. |
 | `app-misc/go-hass-agent` | [Go Hass Agent](https://github.com/joshuar/go-hass-agent), the Home Assistant desktop agent, with an OpenRC user service instead of upstream's systemd unit. |
@@ -192,6 +192,7 @@ live only and needs `**`. The common code is in `eclass/mcp-server.eclass`.
 | `app-misc/mcp-server-batocera` | `mcp-batocera` | `mcp-server-batocera` |
 | `app-misc/mcp-server-pixelcade` | `mcp-pixelcade` | `mcp-server-pixelcade` |
 | `app-misc/mcp-server-misterfpga` | `mcp-mister` | `mcp-server-misterfpga`, `mcp-server-misterfpga-track` |
+| `app-misc/mcp-server-omv` | `mcp-omv` | `mcp-server-omv` |
 | `app-misc/mcp-server-steam-backlog` | `mcp-steam-backlog` | `mcp-server-steam-backlog` |
 | `app-misc/mcp-server-asusrouter` | `mcp-asusrouter` | `mcp-server-asusrouter` |
 
