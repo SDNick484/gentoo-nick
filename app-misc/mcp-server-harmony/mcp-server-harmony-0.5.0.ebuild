@@ -10,8 +10,9 @@ DESCRIPTION="MCP server for the Logitech Harmony Hub (local websocket API)"
 KEYWORDS="~amd64"
 
 RDEPEND="
-	>=dev-python/aioharmony-1.0.10[${PYTHON_USEDEP}]
+	>=dev-python/aioharmony-1.0.11[${PYTHON_USEDEP}]
 	<dev-python/aioharmony-2[${PYTHON_USEDEP}]
-	>=dev-python/aiohttp-3.9[${PYTHON_USEDEP}]
+	>=dev-python/aiohttp-3.14.4[${PYTHON_USEDEP}]
+	>=dev-python/pyjwt-2.15.0[${PYTHON_USEDEP}]
 "
 mcp-server_add_deps
