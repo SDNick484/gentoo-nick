@@ -172,10 +172,18 @@ mcp-server_src_install() {
 	[[ -f CHANGELOG.md ]] && dodoc CHANGELOG.md
 
 	local deploy=deploy/alpine
-	# The Alpine install uses a virtualenv in /opt/${PN}.
+	# The Alpine install uses a virtualenv in /opt/${PN}.  Newer releases
+	# start it as "$here/venv/bin/python" -m <module> (some through a BIN
+	# variable), where $here is the directory of run.sh, and their init
+	# script prefers /opt/${PN}/current/run.sh (a deploy tool's link to
+	# the running release) when it exists.  There is no virtualenv here:
+	# the console script in /usr/bin is the same entry point.
 	local sed_args=(
 		-e "s|/opt/${PN}/venv/bin/|${EPREFIX}/usr/bin/|g"
 		-e "s|/opt/${PN}/run.sh|${EPREFIX}/usr/libexec/${PN}/run.sh|g"
+		-e "s|/opt/${PN}/current/run.sh|${EPREFIX}/usr/libexec/${PN}/run.sh|g"
+		-e "s|\"\$here/venv/bin/python\" -m [a-z_]*_mcp|${EPREFIX}/usr/bin/${PN}|g"
+		-e "s|\"\$BIN\" -m [a-z_]*_mcp|${EPREFIX}/usr/bin/${PN}|g"
 	)
 
 	# After run.sh has loaded the env file, so a setting there still wins.
@@ -195,7 +203,13 @@ mcp-server_src_install() {
 		doinitd "${T}/initd/${svc}"
 	done
 
-	if grep -q "/opt/${PN}" "${T}/run.sh" "${T}"/initd/*; then
+	# A start line that still names the virtualenv would install a service
+	# that cannot start.
+	if grep -Eq '^[[:space:]]*exec .*(venv/bin/|"\$BIN")' "${T}/run.sh"; then
+		die "${ECLASS}: upstream run.sh still starts the server from a virtualenv"
+	fi
+	# Comments may go on describing the Alpine layout.
+	if grep -hv '^[[:space:]]*#' "${T}/run.sh" "${T}"/initd/* | grep -q "/opt/${PN}"; then
 		eqawarn "${ECLASS}: upstream deploy files still mention /opt/${PN}"
 	fi
 
