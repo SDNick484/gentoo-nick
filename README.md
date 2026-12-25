@@ -14,12 +14,13 @@ emaint sync -r nick
 Everything here is `~arch` or live. Accept keywords as needed (as root, with
 `/etc/portage/package.accept_keywords` as a directory). `xrdome` is a live
 ebuild with no keywords, so it needs `**`; `~amd64` is not enough. `vigil` is
-live too and needs `**` the same way. `howdy`
+live too and needs `**` the same way, as does `azahar-xr`. `howdy`
 pulls in `howdy-models` and `elevate`, which are `~amd64` too:
 
 ```
 echo 'media-video/xrdome **' >> /etc/portage/package.accept_keywords/xrdome
 echo 'dev-util/vigil **' >> /etc/portage/package.accept_keywords/vigil
+echo 'games-emulation/azahar-xr **' >> /etc/portage/package.accept_keywords/azahar-xr
 echo 'sys-auth/howdy ~amd64' >> /etc/portage/package.accept_keywords/howdy
 echo 'sys-auth/howdy-models ~amd64' >> /etc/portage/package.accept_keywords/howdy
 echo 'dev-python/elevate ~amd64' >> /etc/portage/package.accept_keywords/howdy
@@ -74,6 +75,7 @@ lists what else to accept.
 | Package | Notes |
 |---|---|
 | `media-video/xrdome` | Live ebuild for [SDNick484/xrdome](https://github.com/SDNick484/xrdome). Same file as `packaging/gentoo/` upstream. |
+| `games-emulation/azahar-xr` | Live ebuild for [SDNick484/azahar-xr](https://github.com/SDNick484/azahar-xr), which plays 3DS games in stereo 3D on XR glasses. Azahar itself comes from the guru overlay or an AppImage. |
 | `dev-util/vigil` | Live ebuild for [SDNick484/vigil](https://github.com/SDNick484/vigil), which indexes and resumes Claude Code sessions. Same files as `packaging/gentoo/` upstream. Nothing is enabled at install; each user runs `vigil setup`. |
 | `sys-auth/howdy` | 3.0.0, pinned to an upstream commit. Needs the two packages below. The global `gtk` flag adds the `howdy-gtk` GUI. |
 | `sys-auth/howdy-models` | The three dlib face models howdy loads. |
