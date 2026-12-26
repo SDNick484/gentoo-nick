@@ -78,7 +78,7 @@ lists what else to accept.
 |---|---|
 | `media-video/xrdome` | Live ebuild for [SDNick484/xrdome](https://github.com/SDNick484/xrdome). Same file as `packaging/gentoo/` upstream. |
 | `games-emulation/azahar-xr` | Live ebuild for [SDNick484/azahar-xr](https://github.com/SDNick484/azahar-xr), which plays 3DS games in stereo 3D on XR glasses. Azahar itself comes from the guru overlay or an AppImage. |
-| `media-libs/monado` | Live ebuild for [SDNick484/monado](https://github.com/SDNick484/monado), the Monado OpenXR runtime with the `sbs_glasses` driver for side by side XR glasses. Needs the guru overlay for `media-libs/openxr-loader`. GURU has a `monado-9999` of its own, so name the repo: `emerge =media-libs/monado-9999::nick`. |
+| `media-libs/monado` | Live ebuild for [SDNick484/monado](https://github.com/SDNick484/monado), the Monado OpenXR runtime with the `sbs_glasses` driver for side by side XR glasses. The OpenXR loader that games use, `media-libs/openxr-loader`, comes from the guru overlay. GURU has a `monado-9999` of its own, so name the repo: `emerge =media-libs/monado-9999::nick`. |
 | `dev-util/vigil` | Live ebuild for [SDNick484/vigil](https://github.com/SDNick484/vigil), which indexes and resumes Claude Code sessions. Same files as `packaging/gentoo/` upstream. Nothing is enabled at install; each user runs `vigil setup`. |
 | `sys-auth/howdy` | 3.0.0, pinned to an upstream commit. Needs the two packages below. The global `gtk` flag adds the `howdy-gtk` GUI. |
 | `sys-auth/howdy-models` | The three dlib face models howdy loads. |

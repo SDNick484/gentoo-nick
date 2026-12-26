@@ -14,18 +14,16 @@ EGIT_BRANCH="main"
 LICENSE="Boost-1.0"
 SLOT="0"
 # Live ebuild: no KEYWORDS. Accept it with ** in package.accept_keywords.
-IUSE="dbus gstreamer onnxruntime opencv +opengl psvr sdl systemd uvc vive +vulkan wayland +X"
+IUSE="dbus gstreamer opencv +opengl psvr sdl systemd uvc vive +vulkan wayland +X"
 # Without Vulkan there is no compositor, so CMake silently leaves out the
-# OpenXR runtime and monado-service. CMake refuses the other two combinations.
+# OpenXR runtime and monado-service. CMake refuses SDL without OpenGL.
 REQUIRED_USE="
 	vulkan
-	onnxruntime? ( opencv )
 	sdl? ( opengl )
 "
 
 # TODO: OpenHMD, percetto?, libsurvive?
 DEPEND="
-	media-libs/openxr-loader
 	media-libs/mesa[egl(+)]
 	media-libs/libjpeg-turbo:=
 	dev-cpp/eigen:3
@@ -60,7 +58,6 @@ DEPEND="
 	)
 	psvr? ( dev-libs/hidapi )
 	vive? ( virtual/zlib:= )
-	onnxruntime? ( sci-libs/onnxruntime )
 "
 RDEPEND="${DEPEND}"
 # glslangValidator compiles the compositor's shaders, and Python generates
@@ -99,12 +96,14 @@ src_configure() {
 		-DXRT_HAVE_SYSTEM_CJSON=ON
 		-DXRT_HAVE_GST=$(usex gstreamer)
 		-DXRT_HAVE_PERCETTO=OFF
+		# Hand tracking needs onnxruntime, which ::gentoo does not have.
+		-DXRT_HAVE_ONNXRUNTIME=OFF
 
 		-DXRT_BUILD_DRIVER_SBS_GLASSES=ON
 		-DXRT_BUILD_DRIVER_PSVR=$(usex psvr)
 		-DXRT_BUILD_DRIVER_VIVE=$(usex vive)
 		-DXRT_BUILD_DRIVER_OHMD=OFF
-		-DXRT_BUILD_DRIVER_HANDTRACKING=$(usex onnxruntime)
+		-DXRT_BUILD_DRIVER_HANDTRACKING=OFF
 		-DXRT_BUILD_DRIVER_DAYDREAM=$(usex dbus)
 		-DXRT_BUILD_DRIVER_ARDUINO=$(usex dbus)
 		-DXRT_BUILD_DRIVER_ILLIXR=OFF
@@ -119,4 +118,10 @@ src_configure() {
 	filter-flags -Wwrite-strings
 
 	cmake_src_configure
+}
+
+pkg_postinst() {
+	elog "Games reach Monado through an OpenXR loader: media-libs/openxr-loader"
+	elog "from the guru overlay. The runtime manifest to give them is"
+	elog "${EROOT}/usr/share/openxr/1/openxr_monado.json"
 }
