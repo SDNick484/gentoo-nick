@@ -81,7 +81,7 @@ lists what else to accept.
 | `games-emulation/azahar-xr` | Live ebuild for [SDNick484/azahar-xr](https://github.com/SDNick484/azahar-xr), which plays 3DS games in stereo 3D on XR glasses. Azahar itself comes from the guru overlay or an AppImage. |
 | `media-libs/monado` | Live ebuild for [SDNick484/monado](https://github.com/SDNick484/monado), the Monado OpenXR runtime with the `sbs_glasses` driver for side by side XR glasses. The OpenXR loader that games use, `media-libs/openxr-loader`, comes from the guru overlay. GURU has a `monado-9999` of its own, so name the repo: `emerge =media-libs/monado-9999::nick`. |
 | `dev-util/vigil` | [SDNick484/vigil](https://github.com/SDNick484/vigil), as a release and as a live ebuild. It indexes and resumes Claude Code sessions. Same files as `packaging/gentoo/` upstream. Nothing is enabled at install; each user runs `vigil setup`. |
-| `sys-auth/howdy` | 3.0.0, pinned to an upstream commit. Needs the two packages below. The global `gtk` flag adds the `howdy-gtk` GUI. |
+| `sys-auth/howdy` | 3.0.2. Needs the two packages below. The global `gtk` flag adds the `howdy-gtk` GUI. |
 | `sys-auth/howdy-models` | The three dlib face models howdy loads. |
 | `dev-python/elevate` | `howdy-gtk` dependency. |
 | `app-misc/mcp-server-*` | Eleven [MCP servers](#mcp-servers): onkyo, shieldtv, harmony, sofabaton, webos, batocera, pixelcade, misterfpga, omv, steam-backlog, asusrouter. |
@@ -103,7 +103,7 @@ lists what else to accept.
 [kcning/gentoo-overlay](https://github.com/kcning/gentoo-overlay); the original
 copyright headers are kept, but all three have been changed here:
 
-- `howdy` is `3.0.0-r1`: it installs the PAM module to `/$(get_libdir)/security`,
+- `howdy` (3.0.2) installs the PAM module to `/$(get_libdir)/security`,
   always installs `config.ini`, declares the PAM module's build deps, uses
   `python-single-r1`, and uses the global `gtk` flag instead of `gtk3`/`qt6`
   (opencv may have either highgui backend). With `gtk` it also installs the polkit
