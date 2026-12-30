@@ -24,8 +24,9 @@ SRC_URI="
 "
 S="${WORKDIR}/${MY_PN}-${PV}"
 
-# Soranix and butterchurn (MIT), hls.js (Apache-2.0).
-LICENSE="MIT Apache-2.0"
+# Soranix, butterchurn and milkdrop-preset-converter (MIT), hls.js
+# (Apache-2.0), the bundled fonts in vendor/ (OFL-1.1).
+LICENSE="MIT Apache-2.0 OFL-1.1"
 # Two of the bundled Winamp skins (skins/CREDITS.txt).
 LICENSE+=" all-rights-reserved"
 # Prebuilt Electron (Chromium, Node.js, FFmpeg and their bundled libraries).
@@ -64,10 +65,6 @@ BDEPEND="app-arch/unzip"
 
 QA_PREBUILT="opt/soranix/*"
 
-PATCHES=(
-	"${FILESDIR}"/soranix-1.0.345-no-self-update.patch
-)
-
 src_unpack() {
 	unpack ${P}.tar.gz
 	mkdir electron || die
@@ -105,7 +102,11 @@ src_install() {
 	rm build.js || die
 	insinto ${dest}/resources/app
 	doins *.js index.html style.css manifest.json package.json
-	doins -r skins vendor
+	doins -r locales skins vendor
+	# Upstream's switch for a copy that a package manager updates: with this
+	# file beside main.js it neither checks GitHub for a new version nor
+	# installs one (outside an AppImage that is "pkexec apt-get install").
+	touch "${ED}${dest}"/resources/app/package-manager || die
 	insinto ${dest}/resources/app/icons
 	doins icons/*.png
 
