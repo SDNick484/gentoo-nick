@@ -30,13 +30,13 @@ RDEPEND="
 	geolocation? ( app-misc/geoclue )
 	nvidia? ( x11-drivers/nvidia-drivers )
 "
-BDEPEND=">=dev-lang/go-1.27.3:="
+BDEPEND=">=dev-lang/go-1.27.4:="
 
 DOCS=( README.md CHANGELOG.md BREAKING_CHANGES.md )
 
 PATCHES=(
-	# Webcam In Use counted every /dev character device as a camera.
-	"${FILESDIR}"/${P}-webcam-video-devices.patch
+	# Webcam In Use followed only the device of the latest event.
+	"${FILESDIR}"/${P}-webcam-any-active.patch
 )
 
 src_prepare() {
