@@ -1,0 +1,25 @@
+diff --git a/howdy-gtk/meson.build b/howdy-gtk/meson.build
+index 115445e..596737b 100644
+--- a/howdy-gtk/meson.build
++++ b/howdy-gtk/meson.build
+@@ -33,9 +33,7 @@ sources = files(
+     'src/window.py',
+ )
+ 
+-py = import('python').find_installation(
+-    # modules: ['gi', 'elevate']
+-)
++py = import('python').find_installation(get_option('python_path'))
+ 
+ if get_option('install_in_site_packages')
+     pysourcesinstalldir = join_paths(py.get_install_dir(), 'howdy-gtk')
+diff --git a/howdy-gtk/meson.options b/howdy-gtk/meson.options
+index e64fa6e..3e0a42e 100644
+--- a/howdy-gtk/meson.options
++++ b/howdy-gtk/meson.options
+@@ -4,3 +4,5 @@ option('user_models_dir', type: 'string', value: '', yield: true, description: '
+ option('install_in_site_packages', type: 'boolean', value: false, yield: true, description: 'Install howdy python files in site packages')
+ option('py_sources_dir', type: 'string', value: '', yield: true, description: 'Set the python sources directory')
+ option('with_polkit', type: 'boolean', value: false, yield: true, description: 'Install polkit policy config file')
++option('python_path', type: 'string', value: '/usr/bin/python', yield: true, description: 'Set the path to the python executable')
++option('python_path', type: 'string', value: '/usr/bin/python', yield: true, description: 'Set the path to the python executable')

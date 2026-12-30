@@ -9,9 +9,7 @@ inherit meson pam python-single-r1
 DESCRIPTION="Windows Hello style facial authentication for Linux"
 HOMEPAGE="https://github.com/boltgolt/howdy"
 
-EGIT_COMMIT="d3ab99382f88f043d15f15c1450ab69433892a1c"
-SRC_URI="https://github.com/boltgolt/howdy/archive/${EGIT_COMMIT}.tar.gz -> ${P}.tar.gz"
-S="${WORKDIR}/${PN}-${EGIT_COMMIT}"
+SRC_URI="https://github.com/boltgolt/howdy/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~x86"
@@ -20,8 +18,8 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
 PATCHES=(
 	"${FILESDIR}/${P}-fix-dlib-data.patch"
-	# howdy-gtk ignored -Dpython_path and baked the build-time python
-	# wrapper from ${T} into /usr/bin/howdy-gtk.
+	# howdy-gtk has no python_path option and bakes the build-time python
+	# wrapper from ${T} into /usr/bin/howdy-gtk and its polkit action.
 	"${FILESDIR}/${P}-gtk-python-path.patch"
 )
 
@@ -73,28 +71,50 @@ src_prepare() {
 	# Upstream skips config.ini when the build host already has one, which
 	# makes the image depend on the host. Always install it; CONFIG_PROTECT
 	# keeps local edits.
-	sed -i "s/^if not fs.exists(config_path)$/if true/" \
-		"${S}"/howdy/src/meson.build || die
-
-	if ! use gtk; then
-		sed -i "s/^subdir('howdy-gtk')/#&/" "${S}"/meson.build || die
-	fi
+	sed -i "s/^if get_option('install_config') and not fs.exists(config_path)$/if get_option('install_config')/" \
+		howdy/src/meson.build || die
+	grep -q "^if get_option('install_config')$" howdy/src/meson.build ||
+		die "the config.ini condition in howdy/src/meson.build has changed"
 }
 
-src_configure() {
-	local emesonargs=(
+# howdy and howdy-gtk are two meson projects since 3.0.1. Runs a command
+# once for each, with ${project} set.
+_howdy_foreach_project() {
+	local project
+	for project in howdy $(usev gtk howdy-gtk); do
+		local EMESON_SOURCE="${S}/${project}"
+		local BUILD_DIR="${WORKDIR}/${project}-build"
+		"$@"
+	done
+}
+
+_howdy_configure() {
+	local emesonargs=( -Dpython_path="${PYTHON}" )
+	if [[ ${project} == howdy ]]; then
 		# Upstream defaults to ${libdir}/security, which libpam does not
 		# search on split-usr systems.
-		-Dpam_dir="$(getpam_mod_dir)"
-		-Dpython_path="${PYTHON}"
+		emesonargs+=( -Dpam_dir="$(getpam_mod_dir)" )
+	else
 		# The polkit action lets pkexec keep DISPLAY for howdy-gtk.
-		$(meson_use gtk with_polkit)
-	)
+		emesonargs+=( -Dwith_polkit=true )
+	fi
 	meson_src_configure
 }
 
+src_configure() {
+	_howdy_foreach_project _howdy_configure
+}
+
+src_compile() {
+	_howdy_foreach_project meson_src_compile
+}
+
+src_test() {
+	_howdy_foreach_project meson_src_test
+}
+
 src_install() {
-	meson_src_install
+	_howdy_foreach_project meson_src_install
 	# Upstream installs it rwxr--r--.
 	fperms 0644 /etc/howdy/config.ini
 	python_optimize "${ED}"/usr/$(get_libdir)/howdy
