@@ -2,12 +2,13 @@
 Type=Application
 Name=Soranix
 Comment=Classic-style desktop player for Spotify, YouTube Music and SoundCloud
-Exec=soranix --ozone-platform=x11
+Exec=soranix --ozone-platform=x11 %U
 Icon=soranix
 Terminal=false
 StartupWMClass=soranix
 Categories=AudioVideo;Audio;Player;
 Keywords=music;spotify;youtube;soundcloud;
+MimeType=x-scheme-handler/soranix;audio/mpeg;audio/mp4;audio/x-m4a;audio/aac;audio/flac;audio/x-flac;audio/ogg;audio/x-vorbis+ogg;audio/opus;audio/x-opus+ogg;audio/wav;audio/x-wav;audio/webm;
 Actions=PlayPause;Next;Previous;
 
 [Desktop Action PlayPause]
