@@ -52,4 +52,5 @@ src_configure() {
 pkg_postinst() {
 	optfeature "the mcp command line tool" "dev-python/typer dev-python/python-dotenv"
 	optfeature "colorized log output" dev-python/rich
+	optfeature "loading skills (the skills extra)" dev-python/pyyaml
 }
