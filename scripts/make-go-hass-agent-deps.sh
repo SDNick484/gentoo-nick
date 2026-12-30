@@ -4,7 +4,7 @@
 #   web-assets/   npm-built scripts.js and styles.css for web/content/
 # and print the dependency licenses for the ebuild's LICENSE line.
 #
-# Needs network, dev-lang/go >= 1.27.3, net-libs/nodejs (npm), and
+# Needs network, dev-lang/go >= 1.27.4, net-libs/nodejs (npm), and
 # optionally dev-go/go-licenses.
 #
 # Usage: make-go-hass-agent-deps.sh 14.19.0

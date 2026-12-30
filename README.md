@@ -168,9 +168,9 @@ with npm. Both are bundled into `go-hass-agent-<ver>-deps.tar.xz`, a release
 asset on this repo. To build it for a new version (needs network, Go, and npm):
 
 ```
-scripts/make-go-hass-agent-deps.sh 14.19.0
-gh release create go-hass-agent-14.19.0 go-hass-agent-14.19.0-deps.tar.xz
-ebuild app-misc/go-hass-agent/go-hass-agent-14.19.0.ebuild manifest
+scripts/make-go-hass-agent-deps.sh 14.19.1
+gh release create go-hass-agent-14.19.1 go-hass-agent-14.19.1-deps.tar.xz
+ebuild app-misc/go-hass-agent/go-hass-agent-14.19.1.ebuild manifest
 ```
 
 The script also prints the dependency licenses (with `dev-go/go-licenses`
