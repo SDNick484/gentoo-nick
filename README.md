@@ -40,6 +40,7 @@ echo 'app-misc/sofabaton-x-server ~amd64' >> /etc/portage/package.accept_keyword
 echo 'dev-python/sofabaton-x ~amd64' >> /etc/portage/package.accept_keywords/sofabaton-x-server
 echo 'acct-user/sofabaton ~amd64' >> /etc/portage/package.accept_keywords/sofabaton-x-server
 echo 'acct-group/sofabaton ~amd64' >> /etc/portage/package.accept_keywords/sofabaton-x-server
+echo 'dev-util/gitleaks ~amd64' >> /etc/portage/package.accept_keywords/gitleaks
 ```
 
 `dev-util/atv-optimizer` also needs its licence accepted:
@@ -98,6 +99,7 @@ lists what else to accept.
 | `dev-util/atv-optimizer` | [ATV Optimizer](https://github.com/bryanroscoe/shield_optimizer) 2.6.1, a desktop app that debloats and tunes Android TV devices over ADB, built from source (Rust, Tauri and SvelteKit). Its licence is all-rights-reserved with a grant for Gentoo source builds, so it needs the `ATV-Optimizer` licence accepted and is `mirror`- and `bindist`-restricted. `USE=-telemetry` leaves upstream's anonymous reporting endpoint out of the binary. |
 | `app-misc/sofabaton-x-server` | [Sofabaton X Server](https://github.com/m3tac0de/home-assistant-sofabaton-x1s/tree/main/sofabaton-x-server) 0.4.0, hub management, a web remote and a local API for Sofabaton X1, X1S and X2 hubs, as an OpenRC service (`sofabaton-x-server`, user `sofabaton`, data in `/var/lib/sofabaton-x-server`). It is what `mcp-server-sofabaton` talks to for any hub model. Apple Home (upstream's `homekit` extra) is left out: HAP-python is not in `::gentoo`. |
 | `dev-python/sofabaton-x` | 0.2.9, the protocol library under it, with a `sofabaton` command-line tool. |
+| `dev-util/gitleaks` | [Gitleaks](https://github.com/gitleaks/gitleaks) 8.30.1, a secret scanner for git repositories, files and stdin, built with upstream's RE2 regex engine. See [gitleaks](#gitleaks). |
 
 `sys-auth/howdy`, `sys-auth/howdy-models` and `dev-python/elevate` started from
 [kcning/gentoo-overlay](https://github.com/kcning/gentoo-overlay); the original
@@ -180,6 +182,18 @@ Start the agent with `rc-update --user add go-hass-agent default` (OpenRC 0.60+
 user services), or copy `start-go-hass-agent.desktop` into `~/.config/autostart`
 if your session bus isn't the dbus user service. Upstream's file capabilities are
 not applied; the post-install message has the `setcap` line if you want them.
+
+## gitleaks
+
+Upstream does not vendor its Go modules, so they come from
+`gitleaks-<ver>-deps.tar.xz`, a release asset on this repo. To build it for a
+new version (needs network and Go):
+
+```
+scripts/make-gitleaks-deps.sh 8.30.1
+gh release create gitleaks-8.30.1 gitleaks-8.30.1-deps.tar.xz
+ebuild dev-util/gitleaks/gitleaks-8.30.1.ebuild manifest
+```
 
 ## MCP servers
 
