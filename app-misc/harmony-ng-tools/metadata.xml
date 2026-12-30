@@ -13,7 +13,7 @@
 		payload for the hub.
 	</longdescription>
 	<upstream>
-		<remote-id type="github">iranl/harmony-ng</remote-id>
-		<bugs-to>https://github.com/iranl/harmony-ng/issues</bugs-to>
+		<remote-id type="github">Harmony-NG/harmony-ng</remote-id>
+		<bugs-to>https://github.com/Harmony-NG/harmony-ng/issues</bugs-to>
 	</upstream>
 </pkgmetadata>
