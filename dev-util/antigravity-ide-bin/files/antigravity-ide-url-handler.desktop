@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Antigravity IDE - URL Handler
+Comment=Google's agentic development environment
+GenericName=Text Editor
+Exec=antigravity-ide --open-url %U
+Icon=antigravity-ide
+Type=Application
+NoDisplay=true
+StartupNotify=true
+Categories=Development;IDE;
+MimeType=x-scheme-handler/antigravity-ide;
+Keywords=vscode;antigravity;
