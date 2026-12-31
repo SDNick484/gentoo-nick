@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>SDNick484@users.noreply.github.com</email>
+		<name>Nick Andrade</name>
+	</maintainer>
+	<upstream>
+		<doc>https://antigravity.google/docs</doc>
+	</upstream>
+	<use>
+		<flag name="webkit">Keep the bundled Microsoft authentication extension, whose native library links against <pkg>net-libs/webkit-gtk</pkg>.</flag>
+	</use>
+</pkgmetadata>
